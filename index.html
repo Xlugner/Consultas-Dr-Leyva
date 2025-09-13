@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Consultas Dr. Leyva - Citas Médicas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mi-doctor-ai.css">
+    <link rel="stylesheet" href="assets/ai-doctor-animation.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="assets/logo-dr-leyva.svg" alt="Dr. Frank David Leyva Fernandez" class="logo-image">
+                <div class="logo-text">
+                    <h1>Dr. Frank David</h1>
+                    <h2>Leyva Fernandez</h2>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#agendar" class="nav-link">Agendar Cita</a>
+                <a href="#certificados" class="nav-link">Certificados Médicos</a>
+                <a href="#mis-citas" class="nav-link admin-only" style="display: none;">Mis Citas</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+                <button class="admin-login-btn" onclick="showAdminLogin()" style="display: inline-block;">
+                    <i class="fas fa-user-shield"></i>
+                    Admin
+                </button>
+            </nav>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Cuidamos tu salud con excelencia médica</h2>
+                    <p>Agenda tu cita médica de forma rápida y sencilla. Dr. Leyva te brinda atención médica profesional con más de 15 años de experiencia.</p>
+                    <div class="hero-buttons">
+                        <a href="#agendar" class="btn btn-primary">
+                            <i class="fas fa-calendar-plus"></i>
+                            Agendar Cita
+                        </a>
+                        <a href="#servicios" class="btn btn-secondary">
+                            <i class="fas fa-info-circle"></i>
+                            Ver Servicios
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="doctor-card">
+                        <i class="fas fa-user-md"></i>
+                        <h3>Dr. Leyva</h3>
+                        <p>Medicina General</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nuestros Servicios</h2>
+                <p>Ofrecemos atención médica integral para toda la familia</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Consulta General</h3>
+                    <p>Evaluación médica completa y diagnóstico profesional</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h3>Vacunación</h3>
+                    <p>Esquemas de vacunación para niños y adultos</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Exámenes de Laboratorio</h3>
+                    <p>Análisis clínicos y estudios especializados</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3>Control de Enfermedades</h3>
+                    <p>Seguimiento de diabetes, hipertensión y más</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>Pediatría</h3>
+                    <p>Atención médica especializada para niños</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>Chequeos Preventivos</h3>
+                    <p>Exámenes médicos preventivos y de rutina</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h3>Certificados Médicos</h3>
+                    <p>Emisión de certificados de salud para trabajo, estudios y trámites oficiales</p>
+                    <div class="service-actions">
+                        <button class="btn btn-primary" onclick="document.getElementById('certificados').scrollIntoView()">
+                            <i class="fas fa-arrow-right"></i>
+                            Ver Certificados
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Certificates Section -->
+    <section id="certificados" class="certificates">
+        <div class="container">
+            <div class="section-header">
+                <h2>Certificados Médicos</h2>
+                <p>Solicita tu certificado médico de forma rápida y segura</p>
+            </div>
+            
+            <div class="certificates-content">
+                <div class="certificate-types">
+                    <div class="certificate-type-card">
+                        <div class="certificate-icon">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                        <h3>Certificado de Salud</h3>
+                        <p>Para trabajo, estudios o trámites oficiales</p>
+                        <button class="btn btn-primary" onclick="showCertificateForm('salud')">
+                            <i class="fas fa-plus"></i>
+                            Solicitar
+                        </button>
+                    </div>
+                    
+                    <div class="certificate-type-card">
+                        <div class="certificate-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Certificado Médico</h3>
+                        <p>Certificado médico general con diagnóstico</p>
+                        <button class="btn btn-primary" onclick="showCertificateForm('medico')">
+                            <i class="fas fa-plus"></i>
+                            Solicitar
+                        </button>
+                    </div>
+                    
+                    <div class="certificate-type-card">
+                        <div class="certificate-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h3>Certificado Deportivo</h3>
+                        <p>Para actividades físicas y deportivas</p>
+                        <button class="btn btn-primary" onclick="showCertificateForm('deportivo')">
+                            <i class="fas fa-plus"></i>
+                            Solicitar
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="admin-certificates admin-only" style="display: none;">
+                    <div class="section-divider">
+                        <h3>Gestión de Certificados (Administrador)</h3>
+                    </div>
+                    
+                    <div class="certificates-filters">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-list"></i>
+                            Todos
+                        </button>
+                        <button class="filter-btn" data-filter="pendiente">
+                            <i class="fas fa-clock"></i>
+                            Pendientes
+                        </button>
+                        <button class="filter-btn" data-filter="completado">
+                            <i class="fas fa-check"></i>
+                            Completados
+                        </button>
+                    </div>
+                    
+                    <div class="certificates-actions">
+                        <button class="btn btn-secondary" onclick="exportCertificates()">
+                            <i class="fas fa-download"></i>
+                            Exportar CSV
+                        </button>
+                        <button class="btn btn-danger" onclick="clearAllCertificates()">
+                            <i class="fas fa-trash"></i>
+                            Limpiar Todo
+                        </button>
+                    </div>
+                    
+                    <div id="certificates-list" class="certificates-list">
+                        <!-- Certificates will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Appointments Section - Admin Only -->
+    <section id="mis-citas" class="my-appointments admin-only" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Mis Citas Agendadas</h2>
+                <p>Consulta y gestiona tus citas médicas</p>
+            </div>
+            <div class="appointments-content">
+                <div class="appointments-filters">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fas fa-list"></i>
+                        Todas
+                    </button>
+                    <button class="filter-btn" data-filter="pending">
+                        <i class="fas fa-clock"></i>
+                        Pendientes
+                    </button>
+                    <button class="filter-btn" data-filter="confirmed">
+                        <i class="fas fa-check-circle"></i>
+                        Confirmadas
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        <i class="fas fa-check-double"></i>
+                        Completadas
+                    </button>
+                </div>
+                
+                <div class="appointments-list" id="appointmentsList">
+                    <div class="no-appointments" id="noAppointments">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>No hay citas agendadas</h3>
+                        <p>Cuando agendes una cita, aparecerá aquí</p>
+                        <a href="#agendar" class="btn btn-primary">
+                            <i class="fas fa-calendar-plus"></i>
+                            Agendar Primera Cita
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="appointments-actions">
+                    <button class="btn btn-secondary" onclick="exportAppointments()">
+                        <i class="fas fa-download"></i>
+                        Exportar Citas
+                    </button>
+                    <button class="btn btn-danger" onclick="clearAllAppointments()">
+                        <i class="fas fa-trash"></i>
+                        Limpiar Historial
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section id="agendar" class="appointment">
+        <div class="container">
+            <div class="section-header">
+                <h2>Agendar Cita Médica</h2>
+                <p>Completa el formulario y te confirmaremos tu cita</p>
+            </div>
+            <div class="appointment-content">
+                <div class="appointment-info">
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Horarios de Atención</h3>
+                        <div class="schedule">
+                            <div class="schedule-item">
+                                <span>Lunes - Viernes</span>
+                                <span>8:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Sábados</span>
+                                <span>8:00 AM - 2:00 PM</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Domingos</span>
+                                <span>Cerrado</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Protocolos de Seguridad</h3>
+                        <ul>
+                            <li>Uso obligatorio de mascarilla</li>
+                            <li>Desinfección constante</li>
+                            <li>Distanciamiento social</li>
+                            <li>Citas programadas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="appointment-form-container">
+                    <form class="appointment-form" id="appointmentForm">
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="telefono">Teléfono *</label>
+                                <input type="tel" id="telefono" name="telefono" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fecha">Fecha Preferida *</label>
+                                <input type="date" id="fecha" name="fecha" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="hora">Hora Preferida *</label>
+                                <select id="hora" name="hora" required>
+                                    <option value="">Seleccionar hora</option>
+                                    <option value="08:00">8:00 AM</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                    <option value="17:00">5:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="servicio">Tipo de Consulta *</label>
+                            <select id="servicio" name="servicio" required>
+                                <option value="">Seleccionar servicio</option>
+                                <option value="consulta-general">Consulta General</option>
+                                <option value="vacunacion">Vacunación</option>
+                                <option value="laboratorio">Exámenes de Laboratorio</option>
+                                <option value="control-enfermedades">Control de Enfermedades</option>
+                                <option value="pediatria">Pediatría</option>
+                                <option value="chequeo-preventivo">Chequeo Preventivo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="motivo">Motivo de la Consulta</label>
+                            <textarea id="motivo" name="motivo" rows="4" placeholder="Describe brevemente el motivo de tu consulta..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-calendar-check"></i>
+                            Agendar Cita
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contacto</h2>
+                <p>Estamos aquí para atenderte</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Dirección</h3>
+                            <p>Av. Principal #123<br>Centro Médico, Ciudad</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Teléfono</h3>
+                            <p>+52 (55) 7443-0437</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>consultas@drleyva.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Emergencias</h3>
+                            <p>24/7 - Línea directa<br>+52 (555) 911-0000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-placeholder">
+                    <i class="fas fa-map"></i>
+                    <p>Ubicación del Consultorio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-stethoscope"></i>
+                        <h3>Consultas Dr. Leyva</h3>
+                    </div>
+                    <p>Brindando atención médica de calidad con compromiso y profesionalismo.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#agendar">Agendar Cita</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Consultas Dr. Leyva. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle"></i>
+                <h3>¡Cita Agendada!</h3>
+            </div>
+            <div class="modal-body">
+                <p>Tu solicitud de cita ha sido enviada exitosamente. Te contactaremos pronto para confirmar tu cita.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-user-shield"></i>
+                <h3>Acceso de Administrador</h3>
+            </div>
+            <div class="modal-body">
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminUsername">Usuario:</label>
+                        <input type="text" id="adminUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Contraseña:</label>
+                        <input type="password" id="adminPassword" name="password" required>
+                    </div>
+                    <div id="loginError" class="error-message" style="display: none;"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAdminLogin()">Cancelar</button>
+                <button class="btn btn-primary" onclick="attemptAdminLogin()">Iniciar Sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Request Modal -->
+    <div id="certificateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-file-medical"></i>
+                <h3 id="certificateModalTitle">Solicitar Certificado Médico</h3>
+            </div>
+            <div class="modal-body">
+                <button type="button" class="auto-fill-btn" onclick="autoFillPatientData()">
+                    <i class="fas fa-magic"></i>
+                    Rellenar con mis datos guardados
+                </button>
+                <form id="certificateForm">
+                    <h4 class="form-section-title">Datos Personales</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="certPatientFirstName">Nombre(s) *</label>
+                            <input type="text" id="certPatientFirstName" name="patientFirstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="certPatientLastName">Apellidos *</label>
+                            <input type="text" id="certPatientLastName" name="patientLastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="certPatientAge">Edad *</label>
+                            <input type="number" id="certPatientAge" name="patientAge" min="1" max="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="certPatientId">Cédula/ID *</label>
+                            <input type="text" id="certPatientId" name="patientId" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="certPatientAddress">Dirección Completa *</label>
+                        <textarea id="certPatientAddress" name="patientAddress" rows="2" placeholder="Calle, número, colonia, ciudad, estado, código postal" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="certPatientPhone">Teléfono *</label>
+                            <input type="tel" id="certPatientPhone" name="patientPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="certPatientEmail">Correo Electrónico *</label>
+                            <input type="email" id="certPatientEmail" name="patientEmail" required>
+                        </div>
+                    </div>
+                    
+                    <h4 class="form-section-title">Datos Médicos</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="certPatientWeight">Peso (kg)</label>
+                            <input type="number" id="certPatientWeight" name="patientWeight" min="1" max="300" step="0.1" placeholder="70.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="certPatientHeight">Talla (cm)</label>
+                            <input type="number" id="certPatientHeight" name="patientHeight" min="50" max="250" step="0.1" placeholder="170">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="certPatientTemperature">Temperatura (°C)</label>
+                            <input type="number" id="certPatientTemperature" name="patientTemperature" min="30" max="45" step="0.1" placeholder="36.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="certPatientBMI">IMC (Índice de Masa Corporal)</label>
+                            <input type="number" id="certPatientBMI" name="patientBMI" step="0.1" readonly placeholder="Se calcula automáticamente">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="certPatientSystolic">Tensión Arterial Sistólica (mmHg)</label>
+                            <input type="number" id="certPatientSystolic" name="patientSystolic" min="60" max="250" placeholder="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="certPatientDiastolic">Tensión Arterial Diastólica (mmHg)</label>
+                            <input type="number" id="certPatientDiastolic" name="patientDiastolic" min="40" max="150" placeholder="80">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="certPurpose">Propósito del Certificado *</label>
+                        <select id="certPurpose" name="purpose" required>
+                            <option value="">Selecciona el propósito</option>
+                            <option value="trabajo">Trabajo</option>
+                            <option value="estudios">Estudios</option>
+                            <option value="tramites">Trámites Oficiales</option>
+                            <option value="deportes">Actividades Deportivas</option>
+                            <option value="viaje">Viaje</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="certOtherPurpose" style="display: none;">
+                        <label for="certOtherPurposeText">Especificar Propósito</label>
+                        <input type="text" id="certOtherPurposeText" name="otherPurpose">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="certNotes">Observaciones Adicionales</label>
+                        <textarea id="certNotes" name="notes" rows="3" placeholder="Información adicional relevante para el certificado..."></textarea>
+                    </div>
+                    
+                    <input type="hidden" id="certType" name="certificateType">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCertificateModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="submitCertificateRequest()">Solicitar Certificado</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="mi-doctor-ai.js"></script>
+</body>
+</html>

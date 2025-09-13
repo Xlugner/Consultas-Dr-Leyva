@@ -1,0 +1,352 @@
+/* Animated AI Doctor Character */
+.ai-doctor-avatar {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    margin: 0 auto;
+    animation: doctorFloat 3s ease-in-out infinite;
+}
+
+/* Doctor Head */
+.doctor-head {
+    width: 50px;
+    height: 50px;
+    background: #FDBCB4;
+    border-radius: 50%;
+    position: relative;
+    margin: 0 auto 5px;
+    border: 2px solid #E0A96D;
+}
+
+/* Brown Hair */
+.doctor-hair {
+    width: 54px;
+    height: 30px;
+    background: #8B4513;
+    border-radius: 27px 27px 0 0;
+    position: absolute;
+    top: -15px;
+    left: -2px;
+    z-index: 1;
+}
+
+.doctor-hair::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 15px;
+    background: #8B4513;
+    border-radius: 50%;
+    top: 15px;
+    left: -8px;
+}
+
+.doctor-hair::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 15px;
+    background: #8B4513;
+    border-radius: 50%;
+    top: 15px;
+    right: -8px;
+}
+
+/* Glasses */
+.doctor-glasses {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35px;
+    height: 12px;
+    z-index: 3;
+}
+
+.doctor-glasses::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    left: 0;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.doctor-glasses::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    right: 0;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Glasses Bridge */
+.doctor-glasses-bridge {
+    position: absolute;
+    top: 17px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 2px;
+    background: #333;
+    z-index: 3;
+}
+
+/* Eyes */
+.doctor-eyes {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 8px;
+    z-index: 2;
+}
+
+.doctor-eye {
+    width: 6px;
+    height: 6px;
+    background: #333;
+    border-radius: 50%;
+    position: absolute;
+    animation: doctorBlink 4s infinite;
+}
+
+.doctor-eye.left {
+    left: 3px;
+}
+
+.doctor-eye.right {
+    right: 3px;
+}
+
+/* Nose */
+.doctor-nose {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 6px;
+    background: #E0A96D;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+/* Mouth */
+.doctor-mouth {
+    position: absolute;
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 6px;
+    border-radius: 0 0 12px 12px;
+    border: 2px solid #D2691E;
+    border-top: none;
+    background: #FF6B6B;
+    z-index: 2;
+    animation: doctorTalk 2s ease-in-out infinite;
+}
+
+/* White Coat */
+.doctor-coat {
+    width: 60px;
+    height: 40px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    position: relative;
+    margin: 0 auto;
+    border: 2px solid #E0E0E0;
+}
+
+.doctor-coat::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 20px;
+    background: #FFFFFF;
+    border: 2px solid #E0E0E0;
+    border-radius: 4px;
+    top: 5px;
+    left: -8px;
+}
+
+.doctor-coat::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 20px;
+    background: #FFFFFF;
+    border: 2px solid #E0E0E0;
+    border-radius: 4px;
+    top: 5px;
+    right: -8px;
+}
+
+/* Stethoscope */
+.doctor-stethoscope {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 25px;
+    z-index: 1;
+}
+
+.stethoscope-tube {
+    width: 2px;
+    height: 20px;
+    background: #2E7D32;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.stethoscope-chest-piece {
+    width: 8px;
+    height: 8px;
+    background: #2E7D32;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid #1B5E20;
+}
+
+.stethoscope-earpieces {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 8px;
+}
+
+.stethoscope-earpieces::before,
+.stethoscope-earpieces::after {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: #2E7D32;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+}
+
+.stethoscope-earpieces::before {
+    left: 0;
+}
+
+.stethoscope-earpieces::after {
+    right: 0;
+}
+
+/* AI Brain Icon */
+.ai-brain {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #1976D2, #2196F3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 10px;
+    animation: aiPulse 2s ease-in-out infinite;
+    z-index: 4;
+}
+
+/* Animations */
+@keyframes doctorFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes doctorBlink {
+    0%, 90%, 100% { height: 6px; }
+    95% { height: 1px; }
+}
+
+@keyframes doctorTalk {
+    0%, 100% { transform: translateX(-50%) scaleY(1); }
+    50% { transform: translateX(-50%) scaleY(0.8); }
+}
+
+@keyframes aiPulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(25, 118, 210, 0.7);
+    }
+    50% { 
+        transform: scale(1.1);
+        box-shadow: 0 0 0 10px rgba(25, 118, 210, 0);
+    }
+}
+
+/* Thinking Animation */
+.doctor-thinking {
+    animation: doctorThinking 1s ease-in-out infinite;
+}
+
+@keyframes doctorThinking {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+/* Speaking Animation */
+.doctor-speaking .doctor-mouth {
+    animation: doctorSpeaking 0.5s ease-in-out infinite;
+}
+
+@keyframes doctorSpeaking {
+    0%, 100% { 
+        transform: translateX(-50%) scaleY(1);
+        background: #FF6B6B;
+    }
+    50% { 
+        transform: translateX(-50%) scaleY(1.2);
+        background: #FF8A80;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ai-doctor-avatar {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .doctor-head {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .doctor-hair {
+        width: 39px;
+        height: 22px;
+        top: -11px;
+    }
+    
+    .doctor-coat {
+        width: 45px;
+        height: 30px;
+    }
+    
+    .ai-brain {
+        width: 15px;
+        height: 15px;
+        font-size: 8px;
+    }
+}
